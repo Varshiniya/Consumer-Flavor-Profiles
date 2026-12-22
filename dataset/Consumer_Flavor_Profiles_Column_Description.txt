@@ -1,0 +1,250 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COLUMN DESCRIPTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CONSUMER IDENTIFICATION
+
+1. Consumer_ID
+   Unique identifier for each consumer flavor profile record.
+   Format: CNS_ followed by a numeric sequence
+
+SWEETNESS PREFERENCES
+
+2. Sweetness_Affinity_1
+   Consumer preference rating for sweetness profile or assessed sweet-taste dimension 1.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher sweetness affinity indicates stronger preference for sweet flavor intensity and helps distinguish consumers likely to favor sweeter product formulations.
+
+3. Sweetness_Affinity_2
+   Consumer preference rating for sweetness profile or assessed sweet-taste dimension 2.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher sweetness affinity indicates stronger preference for sweet flavor intensity and helps distinguish consumers likely to favor sweeter product formulations.
+
+4. Sweetness_Affinity_3
+   Consumer preference rating for sweetness profile or assessed sweet-taste dimension 3.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher sweetness affinity indicates stronger preference for sweet flavor intensity and helps distinguish consumers likely to favor sweeter product formulations.
+
+5. Sweetness_Affinity_4
+   Consumer preference rating for sweetness profile or assessed sweet-taste dimension 4.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher sweetness affinity indicates stronger preference for sweet flavor intensity and helps distinguish consumers likely to favor sweeter product formulations.
+
+6. Sweetness_Affinity_5
+   Consumer preference rating for sweetness profile or assessed sweet-taste dimension 5.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher sweetness affinity indicates stronger preference for sweet flavor intensity and helps distinguish consumers likely to favor sweeter product formulations.
+
+SALTINESS PREFERENCES
+
+7. Saltiness_Affinity_1
+   Consumer preference rating for saltiness profile or assessed savory-salt dimension 1.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher saltiness affinity indicates stronger preference for salty flavor intensity and supports differentiation of savory product profiles.
+
+8. Saltiness_Affinity_2
+   Consumer preference rating for saltiness profile or assessed savory-salt dimension 2.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher saltiness affinity indicates stronger preference for salty flavor intensity and supports differentiation of savory product profiles.
+
+9. Saltiness_Affinity_3
+   Consumer preference rating for saltiness profile or assessed savory-salt dimension 3.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher saltiness affinity indicates stronger preference for salty flavor intensity and supports differentiation of savory product profiles.
+
+10. Saltiness_Affinity_4
+   Consumer preference rating for saltiness profile or assessed savory-salt dimension 4.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher saltiness affinity indicates stronger preference for salty flavor intensity and supports differentiation of savory product profiles.
+
+11. Saltiness_Affinity_5
+   Consumer preference rating for saltiness profile or assessed savory-salt dimension 5.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher saltiness affinity indicates stronger preference for salty flavor intensity and supports differentiation of savory product profiles.
+
+SPICINESS TOLERANCE
+
+12. Spiciness_Tolerance_1
+   Consumer tolerance rating for heat or spiciness dimension 1.
+   Range: 1.0 – 10.0
+
+   STRONGEST DRIVER:
+   Higher spiciness tolerance indicates greater acceptance of intense heat and helps identify consumers suited to mild, medium, hot, or extreme-spice formulations.
+
+13. Spiciness_Tolerance_2
+   Consumer tolerance rating for heat or spiciness dimension 2.
+   Range: 1.0 – 10.0
+
+   STRONGEST DRIVER:
+   Higher spiciness tolerance indicates greater acceptance of intense heat and helps identify consumers suited to mild, medium, hot, or extreme-spice formulations.
+
+14. Spiciness_Tolerance_3
+   Consumer tolerance rating for heat or spiciness dimension 3.
+   Range: 1.0 – 10.0
+
+   STRONGEST DRIVER:
+   Higher spiciness tolerance indicates greater acceptance of intense heat and helps identify consumers suited to mild, medium, hot, or extreme-spice formulations.
+
+15. Spiciness_Tolerance_4
+   Consumer tolerance rating for heat or spiciness dimension 4.
+   Range: 1.0 – 10.0
+
+   STRONGEST DRIVER:
+   Higher spiciness tolerance indicates greater acceptance of intense heat and helps identify consumers suited to mild, medium, hot, or extreme-spice formulations.
+
+16. Spiciness_Tolerance_5
+   Consumer tolerance rating for heat or spiciness dimension 5.
+   Range: 1.0 – 10.0
+
+   STRONGEST DRIVER:
+   Higher spiciness tolerance indicates greater acceptance of intense heat and helps identify consumers suited to mild, medium, hot, or extreme-spice formulations.
+
+UMAMI PREFERENCES
+
+17. Umami_Preference_1
+   Consumer preference rating for umami-rich or savory depth dimension 1.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher umami preference indicates stronger interest in deep savory flavors commonly associated with broths, fermented ingredients, mushrooms, meats, and aged products.
+
+18. Umami_Preference_2
+   Consumer preference rating for umami-rich or savory depth dimension 2.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher umami preference indicates stronger interest in deep savory flavors commonly associated with broths, fermented ingredients, mushrooms, meats, and aged products.
+
+19. Umami_Preference_3
+   Consumer preference rating for umami-rich or savory depth dimension 3.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher umami preference indicates stronger interest in deep savory flavors commonly associated with broths, fermented ingredients, mushrooms, meats, and aged products.
+
+20. Umami_Preference_4
+   Consumer preference rating for umami-rich or savory depth dimension 4.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher umami preference indicates stronger interest in deep savory flavors commonly associated with broths, fermented ingredients, mushrooms, meats, and aged products.
+
+21. Umami_Preference_5
+   Consumer preference rating for umami-rich or savory depth dimension 5.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher umami preference indicates stronger interest in deep savory flavors commonly associated with broths, fermented ingredients, mushrooms, meats, and aged products.
+
+ORGANIC PURCHASING
+
+22. Organic_Purchase_Ratio
+   Proportion of the consumer’s recorded food purchases represented by organic products.
+   Range: 0.000 – 1.000
+
+   KEY DRIVER:
+   A higher organic purchase ratio indicates stronger preference for organic sourcing and may influence ingredient, certification, and product-positioning decisions.
+
+PLANT-BASED DIETARY PROPENSITY
+
+23. Vegan_Propensity_Score
+   Normalized measure of the consumer’s likelihood of preferring or purchasing vegan food and beverage products.
+   Range: 0.000 – 1.000
+
+   KEY DRIVER:
+   A higher vegan propensity indicates stronger interest in plant-based formulations and avoidance of animal-derived ingredients.
+
+CALORIE AWARENESS
+
+24. Calorie_Consciousness_Index
+   Standardized rating of how strongly calorie content influences the consumer’s food and beverage choices.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher calorie consciousness indicates stronger preference for controlled portions, reduced-calorie formulations, and clear nutritional positioning.
+
+GLUTEN-FREE PREFERENCE
+
+25. Gluten_Free_Preference
+   Indicates whether the consumer prefers gluten-free food products.
+   Values: 0 | 1
+   0: No recorded gluten-free preference
+   1: Gluten-free preference recorded
+
+   KEY DRIVER:
+   A gluten-free preference affects ingredient selection, formulation controls, labeling, and the suitability of wheat-, barley-, or rye-based products.
+
+TEXTURE PREFERENCES
+
+26. Texture_Crunchy_Affinity
+   Consumer preference rating for crunchy, crisp, or brittle food textures.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher crunchy affinity indicates stronger preference for products with audible bite, structural firmness, or crisp texture.
+
+27. Texture_Smooth_Affinity
+   Consumer preference rating for smooth, creamy, soft, or uniform food and beverage textures.
+   Range: 1.0 – 10.0
+
+   KEY DRIVER:
+   Higher smooth-texture affinity indicates stronger preference for creamy, blended, soft, or low-particle formulations.
+
+BEVERAGE PAIRING PREFERENCES
+
+28. Beverage_Pairing_Pref_1
+   Consumer preference rating for assessed beverage pairing profile or consumption occasion 1.
+   Range: 1.0 – 10.0
+
+   DRIVER:
+   Beverage pairing preferences help identify which drink profiles or usage occasions are most compatible with the consumer’s food choices.
+
+29. Beverage_Pairing_Pref_2
+   Consumer preference rating for assessed beverage pairing profile or consumption occasion 2.
+   Range: 1.0 – 10.0
+
+   DRIVER:
+   Beverage pairing preferences help identify which drink profiles or usage occasions are most compatible with the consumer’s food choices.
+
+30. Beverage_Pairing_Pref_3
+   Consumer preference rating for assessed beverage pairing profile or consumption occasion 3.
+   Range: 1.0 – 10.0
+
+   DRIVER:
+   Beverage pairing preferences help identify which drink profiles or usage occasions are most compatible with the consumer’s food choices.
+
+31. Beverage_Pairing_Pref_4
+   Consumer preference rating for assessed beverage pairing profile or consumption occasion 4.
+   Range: 1.0 – 10.0
+
+   DRIVER:
+   Beverage pairing preferences help identify which drink profiles or usage occasions are most compatible with the consumer’s food choices.
+
+NOVEL FLAVOR ADOPTION
+
+32. Novel_Flavor_Adoption_Rate
+   Standardized measure of the consumer’s willingness to try unfamiliar, experimental, or newly introduced flavors.
+   Range: 1.0 – 10.0
+
+   STRONGEST DRIVER:
+   Higher adoption indicates greater openness to innovative flavor combinations, limited editions, international profiles, and emerging taste trends.

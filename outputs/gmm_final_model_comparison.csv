@@ -1,0 +1,3 @@
+Model,Number_of_Clusters,Covariance_Type,Silhouette_Score
+Original GMM (K=2),2,diag,0.024077433243827634
+Tuned GMM (K=5),5,spherical,0.024461336256333125

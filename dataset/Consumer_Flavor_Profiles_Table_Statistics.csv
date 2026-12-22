@@ -1,0 +1,6 @@
+Attribute,Value
+Dataset_Name,Consumer_Flavor_Profiles.csv
+Problem_Statement_Title,Segmenting Consumer Flavor Profiles to Guide New Product Development
+Target_Variable,None (Unsupervised)
+Column_Count,36
+Row_Count,175000
