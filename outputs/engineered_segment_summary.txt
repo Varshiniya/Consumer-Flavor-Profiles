@@ -1,0 +1,97 @@
+ENGINEERED GMM SEGMENT SUMMARY
+Project: Segmenting Consumer Flavor Profiles
+
+Number of segments: 5
+
+Training sample size: 10000
+
+Total consumers predicted: 175000
+
+SEGMENT 0
+Consumers: 17,422 (9.96%)
+
+Top 5 relatively high features:
+Calorie_Consciousness_Index    0.1021
+Texture_Crunchy_Affinity       0.0951
+Spiciness_Variation            0.0257
+Beverage_Pairing_Pref_1        0.0157
+Saltiness_Mean                -0.0029
+
+Top 5 relatively low features:
+Sweetness_Mean           -1.3757
+Sweetness_Variation      -1.1685
+Gluten_Free_Preference   -0.4135
+Organic_Purchase_Ratio   -0.2021
+Umami_Mean               -0.1999
+
+
+SEGMENT 1
+Consumers: 95,225 (54.41%)
+
+Top 5 relatively high features:
+Sweetness_Variation           0.4336
+Umami_Variation               0.2489
+Novel_Flavor_Adoption_Rate    0.0727
+Spiciness_Variation           0.0722
+Texture_Smooth_Affinity       0.0529
+
+Top 5 relatively low features:
+Gluten_Free_Preference        -0.4143
+Umami_Mean                    -0.1230
+Calorie_Consciousness_Index   -0.0544
+Texture_Crunchy_Affinity      -0.0455
+Sweetness_Mean                -0.0120
+
+
+SEGMENT 2
+Consumers: 21,399 (12.23%)
+
+Top 5 relatively high features:
+Sweetness_Mean                 1.1968
+Texture_Crunchy_Affinity       0.1148
+Calorie_Consciousness_Index    0.0978
+Organic_Purchase_Ratio         0.0271
+Saltiness_Mean                -0.0136
+
+Top 5 relatively low features:
+Sweetness_Variation      -1.0160
+Gluten_Free_Preference   -0.4125
+Umami_Mean               -0.2978
+Spiciness_Variation      -0.2616
+Saltiness_Variation      -0.2225
+
+
+SEGMENT 3
+Consumers: 25,981 (14.85%)
+
+Top 5 relatively high features:
+Gluten_Free_Preference        2.4137
+Novel_Flavor_Adoption_Rate    0.0171
+Sweetness_Variation           0.0127
+Beverage_Pairing_Pref_4       0.0122
+Organic_Purchase_Ratio        0.0118
+
+Top 5 relatively low features:
+Saltiness_Variation        -0.0241
+Beverage_Pairing_Pref_1    -0.0206
+Texture_Crunchy_Affinity   -0.0181
+Vegan_Propensity_Score     -0.0160
+Beverage_Pairing_Pref_2    -0.0117
+
+
+SEGMENT 4
+Consumers: 14,973 (8.56%)
+
+Top 5 relatively high features:
+Umami_Mean                     1.4673
+Sweetness_Variation            0.1512
+Calorie_Consciousness_Index    0.0963
+Beverage_Pairing_Pref_3        0.0833
+Saltiness_Mean                 0.0434
+
+Top 5 relatively low features:
+Umami_Variation              -1.2735
+Gluten_Free_Preference       -0.4132
+Spiciness_Variation          -0.0882
+Novel_Flavor_Adoption_Rate   -0.0793
+Beverage_Pairing_Pref_4      -0.0693

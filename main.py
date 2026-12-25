@@ -1,175 +1,200 @@
 
-from pathlib import Path
-
-from fastapi import FastAPI, Body, HTTPException
-import joblib
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 import pandas as pd
-
-
-# ==========================================
-# PROJECT DIRECTORY
-# ==========================================
-
-BASE_DIR = Path(__file__).resolve().parent
-
-MODEL_PATH = BASE_DIR / "models" / "gmm_tuned_model.pkl"
-SCALER_PATH = BASE_DIR / "models" / "gmm_tuned_scaler.pkl"
-
-DATASET_PATH = BASE_DIR / "dataset" / "Consumer_Flavor_Profiles.csv"
-
-RECOMMENDATIONS_PATH = (
-    BASE_DIR / "outputs" / "gmm_tuned_food_product_recommendations.csv"
-)
-
+import numpy as np
+import joblib
+import os
 
 # ==========================================
 # FASTAPI APPLICATION
 # ==========================================
 
 app = FastAPI(
-    title="Consumer Flavor Profiles API",
+    title="Consumer Flavor Profile Segmentation API",
     description=(
-        "Backend API for consumer flavor segmentation "
-        "and food product recommendations."
+        "An ML backend application that segments consumers "
+        "based on flavor preferences and provides food product recommendations."
     ),
     version="1.0.0"
 )
 
+# ==========================================
+# FILE PATHS
+# ==========================================
+
+MODEL_PATH = "models/final_gmm_k5_model.pkl"
+SCALER_PATH = "models/final_gmm_k5_scaler.pkl"
+
+DATASET_PATH = "outputs/feature_engineered_experiment.csv"
+
+RECOMMENDATIONS_PATH = (
+    "outputs/gmm_final_k5_food_product_recommendations.csv"
+)
+
+
 
 # ==========================================
-# LOAD GMM MODEL AND SCALER
+# LOAD MODEL AND SCALER
 # ==========================================
 
-model = joblib.load(MODEL_PATH)
+try:
+    model = joblib.load(MODEL_PATH)
+    scaler = joblib.load(SCALER_PATH)
 
-scaler = joblib.load(SCALER_PATH)
+    print("Final GMM K=5 model loaded successfully.")
+    print("Scaler loaded successfully.")
 
-feature_names = list(scaler.feature_names_in_)
-
+except Exception as e:
+    raise RuntimeError(f"Error loading model or scaler: {e}")
 
 # ==========================================
-# HOME ENDPOINT
+# LOAD DATASET
+# ==========================================
+
+try:
+    dataset = pd.read_csv(DATASET_PATH)
+
+    # Remove Consumer_ID before selecting model features
+    if "Consumer_ID" in dataset.columns:
+        feature_data = dataset.drop(columns=["Consumer_ID"])
+    else:
+        feature_data = dataset.copy()
+
+    feature_names = list(feature_data.columns)
+
+    print("Feature-engineered dataset loaded successfully.")
+    print("Dataset shape:", dataset.shape)
+    print("Number of features:", len(feature_names))
+
+except Exception as e:
+    raise RuntimeError(f"Error loading dataset: {e}")
+
+# ==========================================
+# INPUT DATA MODEL
+# ==========================================
+
+class ConsumerInput(BaseModel):
+    Sweetness_Mean: float
+    Sweetness_Variation: float
+
+    Saltiness_Mean: float
+    Saltiness_Variation: float
+
+    Spiciness_Mean: float
+    Spiciness_Variation: float
+
+    Umami_Mean: float
+    Umami_Variation: float
+
+    Organic_Purchase_Ratio: float
+    Vegan_Propensity_Score: float
+    Calorie_Consciousness_Index: float
+    Gluten_Free_Preference: float
+
+    Texture_Crunchy_Affinity: float
+    Texture_Smooth_Affinity: float
+
+    Beverage_Pairing_Pref_1: float
+    Beverage_Pairing_Pref_2: float
+    Beverage_Pairing_Pref_3: float
+    Beverage_Pairing_Pref_4: float
+
+    Novel_Flavor_Adoption_Rate: float
+
+# ==========================================
+# ROOT ENDPOINT
 # ==========================================
 
 @app.get("/")
 def home():
-
     return {
-        "message": "Welcome to Consumer Flavor Profiles API",
-        "project": (
-            "Segmenting Consumer Flavor Profiles "
-            "to Guide New Product Development"
-        ),
-        "status": "Backend is running successfully"
+        "message": "Welcome to Consumer Flavor Profile Segmentation API",
+        "project": "Segmenting Consumer Flavor Profiles to Guide New Product Development",
+        "model": "Gaussian Mixture Model (GMM)",
+        "number_of_segments": 5,
+        "documentation": "/docs"
     }
 
-
 # ==========================================
-# HEALTH CHECK ENDPOINT
+# HEALTH CHECK
 # ==========================================
 
 @app.get("/health")
 def health_check():
-
     return {
         "status": "healthy",
-        "message": "The backend application is working"
+        "model_loaded": True,
+        "scaler_loaded": True,
+        "model_type": "GMM",
+        "number_of_segments": 5
     }
 
-
 # ==========================================
-# GET MODEL FEATURES
+# FEATURE INFORMATION
 # ==========================================
 
 @app.get("/features")
 def get_features():
-
     return {
         "total_features": len(feature_names),
         "features": feature_names
     }
 
-
 # ==========================================
-# GET SAMPLE CONSUMER INPUT
+# SAMPLE INPUT
 # ==========================================
 
 @app.get("/sample-input")
 def get_sample_input():
-
-    df = pd.read_csv(DATASET_PATH)
-
-    sample = df[feature_names].iloc[0].to_dict()
+    sample = feature_data.iloc[0].to_dict()
 
     return {
-        "message": "Sample consumer input for GMM prediction",
-        "input_data": sample
+        "message": "Sample consumer input for prediction",
+        "sample_input": sample
     }
 
-
 # ==========================================
-# GMM CONSUMER SEGMENT PREDICTION
+# CONSUMER SEGMENT PREDICTION
 # ==========================================
 
 @app.post("/predict")
-def predict_segment(payload: dict = Body(...)):
-
-    missing_features = [
-        feature
-        for feature in feature_names
-        if feature not in payload
-    ]
-
-    if missing_features:
-
-        raise HTTPException(
-            status_code=400,
-            detail={
-                "message": "Missing required features",
-                "missing_features": missing_features
-            }
-        )
+def predict_segment(consumer: ConsumerInput):
 
     try:
-
         input_data = pd.DataFrame(
-            [[payload[feature] for feature in feature_names]],
+            [consumer.model_dump()],
             columns=feature_names
         )
 
-        input_data = input_data.apply(
-            pd.to_numeric,
-            errors="raise"
-        )
+        # Standardize input features
+        scaled_input = scaler.transform(input_data)
 
-        scaled_data = scaler.transform(input_data)
+        # Predict consumer segment
+        predicted_segment = int(model.predict(scaled_input)[0])
 
-        predicted_segment = int(
-            model.predict(scaled_data)[0]
-        )
+        # Calculate probabilities
+        probabilities = model.predict_proba(scaled_input)[0]
 
-        probabilities = model.predict_proba(scaled_data)[0]
+        probability_result = {
+            f"segment_{i}": round(float(probabilities[i]), 4)
+            for i in range(len(probabilities))
+        }
 
         return {
             "predicted_segment": predicted_segment,
-
-            "segment_probabilities": {
-                str(i): round(float(probability), 4)
-                for i, probability in enumerate(probabilities)
-            },
-
+            "model": "Final GMM K=5",
+            "segment_probabilities": probability_result,
             "message": (
-                "Consumer flavor segment predicted successfully"
+                f"The consumer belongs to Segment {predicted_segment}"
             )
         }
 
-    except (ValueError, TypeError) as error:
-
+    except Exception as e:
         raise HTTPException(
-            status_code=400,
-            detail=f"Invalid input values: {error}"
+            status_code=500,
+            detail=f"Prediction error: {str(e)}"
         )
-
 
 # ==========================================
 # FOOD PRODUCT RECOMMENDATIONS
@@ -178,28 +203,27 @@ def predict_segment(payload: dict = Body(...)):
 @app.get("/recommendations")
 def get_recommendations():
 
-    if not RECOMMENDATIONS_PATH.exists():
-
-        raise HTTPException(
-            status_code=404,
-            detail=(
-                "Food product recommendations file not found"
+    try:
+        if not os.path.exists(RECOMMENDATIONS_PATH):
+            raise HTTPException(
+                status_code=404,
+                detail="Final recommendations file not found."
             )
+
+        recommendations = pd.read_csv(RECOMMENDATIONS_PATH)
+
+        return {
+            "message": "Food product recommendations based on Final GMM K=5",
+            "model": "Final GMM K=5",
+            "total_segments": len(recommendations),
+            "recommendations": recommendations.to_dict(orient="records")
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Recommendation error: {str(e)}"
         )
-
-    recommendations = pd.read_csv(
-        RECOMMENDATIONS_PATH
-    )
-
-    return {
-        "message": (
-            "Food product recommendations "
-            "retrieved successfully"
-        ),
-
-        "total_segments": len(recommendations),
-
-        "recommendations": recommendations.to_dict(
-            orient="records"
-        )
-    }
