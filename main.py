@@ -1,18 +1,25 @@
 
+# ==========================================
+# CONSUMER FLAVOR PROFILES API
+# ==========================================
+
 from pathlib import Path
 
 import joblib
 import pandas as pd
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
+from sqlalchemy.orm import Session
 
-from database import Base, engine
+from database import Base, engine, get_db
 import db_models
-
 from schemas import ConsumerInput
 
-from routers.auth import router as auth_router
+from routers.auth import router as auth_router, get_current_user
 from routers.profile import router as profile_router
+from routers.history import router as history_router
+from routers.users import router as users_router
+from routers.admin import router as admin_router
 
 
 # ==========================================
@@ -23,22 +30,92 @@ Base.metadata.create_all(bind=engine)
 
 
 # ==========================================
+# PROFESSIONAL SWAGGER TAG ORDER
+# ==========================================
+
+tags_metadata = [
+    {
+        "name": "General",
+        "description": "Project overview, health status, and model information.",
+    },
+    {
+        "name": "Authentication",
+        "description": "User registration, login, logout, and secure authentication.",
+    },
+    {
+        "name": "User Profile",
+        "description": "Manage account information, preferences, and user dashboard.",
+    },
+    {
+        "name": "ML Prediction",
+        "description": "Consumer flavor segmentation using the trained GMM model.",
+    },
+    {
+        "name": "Prediction History",
+        "description": "Access prediction history and user activity records.",
+    },
+    {
+        "name": "User Management",
+        "description": "User account management operations.",
+    },
+    {
+        "name": "Admin",
+        "description": "Administrative dashboard, user management, and monitoring.",
+    },
+]
+
+
+# ==========================================
 # FASTAPI APPLICATION
 # ==========================================
 
 app = FastAPI(
     title="Consumer Flavor Profiles API",
     description="""
-    Backend application for the project:
+# Consumer Flavor Profiles
+### Intelligent Consumer Segmentation for New Product Development
 
-    **Segmenting Consumer Flavor Profiles to Guide New Product Development**
+Welcome to the **Consumer Flavor Profiles API**.
 
-    This API provides user authentication, profile management,
-    consumer flavor segmentation, and food product recommendations.
+This machine learning-powered backend application identifies consumer
+flavor preference segments and supports data-driven food product development.
 
-    Final ML model: Gaussian Mixture Model (GMM), K=5, spherical.
+## Project Overview
+
+The application analyzes consumer flavor preference patterns and assigns
+consumers to meaningful segments using a trained machine learning model.
+
+## Core Capabilities
+
+- **Authentication & Security** — Secure user registration, login, and JWT authentication.
+- **User Profile Management** — Manage account details and personal preferences.
+- **Consumer Segmentation** — Predict consumer flavor segments using machine learning.
+- **Food Product Recommendations** — Provide segment-based product development insights.
+- **Prediction History** — Access previous predictions and activity records.
+- **Administration** — Manage users and monitor application activity.
+
+## Machine Learning Model
+
+| Parameter | Configuration |
+|---|---|
+| Algorithm | Gaussian Mixture Model (GMM) |
+| Number of Segments | 5 |
+| Covariance Type | Spherical |
+| Preprocessing | StandardScaler |
+
+## Project Purpose
+
+To identify consumer flavor preference patterns and provide insights
+that can guide new product development and food product innovation.
+
+---
+
+**API Version:** 2.0.0
+
+**Technology Stack:** Python, FastAPI, Scikit-learn, SQLAlchemy, SQLite
     """,
     version="2.0.0",
+    openapi_tags=tags_metadata,
 )
 
 
@@ -46,8 +123,20 @@ app = FastAPI(
 # ROUTER REGISTRATION
 # ==========================================
 
+# Authentication
 app.include_router(auth_router)
+
+# User profile and dashboard
 app.include_router(profile_router)
+
+# Prediction and activity history
+app.include_router(history_router)
+
+# User management
+app.include_router(users_router)
+
+# Administration
+app.include_router(admin_router)
 
 
 # ==========================================
@@ -121,7 +210,12 @@ FEATURE_NAMES = [
 # ROOT ENDPOINT
 # ==========================================
 
-@app.get("/")
+@app.get(
+    "/",
+    tags=["General"],
+    summary="Project Overview",
+    description="Provides basic information about the Consumer Flavor Profiles project.",
+)
 def home():
     return {
         "message": "Welcome to Consumer Flavor Profiles API",
@@ -141,7 +235,12 @@ def home():
 # HEALTH CHECK
 # ==========================================
 
-@app.get("/health")
+@app.get(
+    "/health",
+    tags=["General"],
+    summary="API Health Check",
+    description="Checks API status and machine learning model availability.",
+)
 def health_check():
     return {
         "status": "healthy",
@@ -155,7 +254,12 @@ def health_check():
 # FEATURE INFORMATION
 # ==========================================
 
-@app.get("/features")
+@app.get(
+    "/features",
+    tags=["General"],
+    summary="View Model Features",
+    description="Returns the input features required by the GMM model.",
+)
 def get_features():
     return {
         "total_features": len(FEATURE_NAMES),
@@ -167,7 +271,12 @@ def get_features():
 # SAMPLE INPUT
 # ==========================================
 
-@app.get("/sample-input")
+@app.get(
+    "/sample-input",
+    tags=["General"],
+    summary="Get Sample Input",
+    description="Provides example input values for consumer segmentation.",
+)
 def get_sample_input():
     sample = {
         "Sweetness_Mean": 5.0,
@@ -196,10 +305,23 @@ def get_sample_input():
 
 # ==========================================
 # CONSUMER SEGMENT PREDICTION
+# AUTHENTICATED + DATABASE SAVING
 # ==========================================
 
-@app.post("/predict")
-def predict_segment(consumer: ConsumerInput):
+@app.post(
+    "/predict",
+    tags=["ML Prediction"],
+    summary="Predict Consumer Flavor Segment",
+    description=(
+        "Predicts a consumer segment using the trained GMM model. "
+        "Requires authentication and saves the prediction to user history."
+    ),
+)
+def predict_segment(
+    consumer: ConsumerInput,
+    current_user: db_models.User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
 
     if not model_loaded or not scaler_loaded:
         raise HTTPException(
@@ -230,13 +352,41 @@ def predict_segment(consumer: ConsumerInput):
             for index, probability in enumerate(probabilities)
         }
 
+        # Save prediction history
+        prediction_record = db_models.PredictionHistory(
+            user_id=current_user.id,
+            predicted_segment=predicted_segment,
+            input_data=input_data,
+            segment_probabilities=segment_probabilities,
+        )
+
+        db.add(prediction_record)
+
+        # Record prediction activity
+        activity_record = db_models.ActivityLog(
+            user_id=current_user.id,
+            action="CONSUMER_PREDICTION",
+            details={
+                "predicted_segment": predicted_segment,
+            },
+        )
+
+        db.add(activity_record)
+
+        db.commit()
+        db.refresh(prediction_record)
+
         return {
             "message": "Consumer segmentation successful",
+            "prediction_id": prediction_record.id,
             "predicted_segment": predicted_segment,
             "segment_probabilities": segment_probabilities,
+            "saved_to_history": True,
         }
 
     except Exception as error:
+        db.rollback()
+
         raise HTTPException(
             status_code=500,
             detail=f"Prediction error: {str(error)}",
@@ -247,7 +397,15 @@ def predict_segment(consumer: ConsumerInput):
 # FOOD PRODUCT RECOMMENDATIONS
 # ==========================================
 
-@app.get("/recommendations")
+@app.get(
+    "/recommendations",
+    tags=["ML Prediction"],
+    summary="Get Food Product Recommendations",
+    description=(
+        "Returns food product development recommendations "
+        "for the identified consumer segments."
+    ),
+)
 def get_recommendations():
 
     if not RECOMMENDATIONS_PATH.exists():
