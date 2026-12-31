@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | FlavorIQ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #FFF0E8, #FFE0E8, #FFD9C8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #FFF8F3;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(210, 70, 50, 0.18);
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.image-section {
+    background:
+        linear-gradient(180deg, rgba(150, 35, 20, 0.05), rgba(120, 25, 15, 0.55)),
+        url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=90');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 45px;
+}
+
+.image-content {
+    color: #FFFFFF;
+}
+
+.image-content h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.image-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 600;
+}
+
+.form-section {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.brand-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.flavor {
+    color: #E53935;
+}
+
+.iq {
+    color: #FF8A00;
+}
+
+.brand-tagline {
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #C85A43;
+}
+
+.form-section h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: #3B2520;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #92736A;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #56352D;
+    margin-bottom: 9px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #F2D8CC;
+    border-radius: 14px;
+    background: #FFFDFB;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #F05A3D;
+    box-shadow: 0 0 0 4px rgba(240, 90, 61, 0.12);
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 75px;
+}
+
+.toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #E34A35;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #E53935, #FF8A00);
+    color: #FFFFFF;
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(229, 57, 53, 0.22);
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(229, 57, 53, 0.3);
+}
+
+.message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #D93636;
+}
+
+.bottom-text {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #92736A;
+}
+
+.bottom-text a {
+    color: #E53935;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.bottom-text a:hover {
+    color: #FF8A00;
+}
+
+@media (max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .image-section {
+        min-height: 230px;
+        padding: 30px;
+    }
+
+    .image-content h2 {
+        font-size: 30px;
+    }
+
+    .form-section {
+        padding: 40px 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT FOOD IMAGE SECTION -->
+    <div class="image-section">
+        <div class="image-content">
+            <h2>Discover the Science Behind Every Flavor.</h2>
+            <p>
+                Explore consumer taste preferences through intelligent
+                flavor profiling and data-driven insights.
+            </p>
+        </div>
+    </div>
+
+    <!-- RIGHT LOGIN SECTION -->
+    <div class="form-section">
+
+        <!-- BRAND: ONLY FlavorIQ -->
+        <div class="brand">
+            <div class="brand-name"><span class="flavor">Flavor</span><span class="iq">IQ</span></div>
+            <div class="brand-tagline">INTELLIGENCE BEYOND TASTE</div>
+        </div>
+
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">Sign in to continue your flavor discovery journey.</p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle"
+                        onclick="togglePassword()"
+                    >Show</button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn">Sign In</button>
+
+            <div class="message" id="message"></div>
+
+        </form>
+
+        <!-- LINK TO SEPARATE REGISTER PAGE -->
+        <div class="bottom-text">
+            Don't have an account?
+            <a href="/register">Create Account</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    const toggle = document.querySelector(".toggle");
+
+    if (password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "Hide";
+    } else {
+        password.type = "password";
+        toggle.textContent = "Show";
+    }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+
+    message.style.color = "#92736A";
+    message.textContent = "Signing in...";
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+        const response = await fetch("/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            const token = data.access_token || data.token;
+
+            if (token) {
+                sessionStorage.setItem("access_token", token);
+            }
+
+            message.style.color = "#159447";
+            message.textContent = "Login successful!";
+
+            setTimeout(function() {
+                window.location.href = "/dashboard";
+            }, 700);
+
+        } else {
+            message.style.color = "#D93636";
+            message.textContent = data.detail || "Login failed. Please check your credentials.";
+        }
+
+    } catch (error) {
+        message.style.color = "#D93636";
+        message.textContent = "Unable to connect to the server.";
+    }
+});
+</script>
+
+</body>
+</html>

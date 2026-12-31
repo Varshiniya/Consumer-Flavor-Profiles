@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Recommendations | FlavorIQ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #E53935;
+    --orange: #FF8A00;
+    --pink: #FFE4E8;
+    --peach: #FFF0E1;
+    --cream: #FFF9F3;
+    --dark: #3A2020;
+    --text: #654545;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #FFE2E7 0, transparent 30%),
+        radial-gradient(circle at 90% 15%, #FFE7C8 0, transparent 30%),
+        linear-gradient(135deg, #FFF8F2, #FFF0F2, #FFF3E5);
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 6%;
+    flex-wrap: wrap;
+}
+
+.brand-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+.brand-flavor {
+    color: var(--red);
+}
+
+.brand-iq {
+    color: var(--orange);
+}
+
+.brand-tagline {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    color: #8A5A4A;
+    margin-top: 6px;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #754B42;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 11px 17px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    color: white;
+    box-shadow: 0 6px 18px #E5393530;
+    transform: translateY(-2px);
+}
+
+.hero {
+    margin: 25px 6% 35px;
+    border-radius: 32px;
+    overflow: hidden;
+    min-height: 340px;
+    position: relative;
+    background: linear-gradient(90deg, #351A18E8 0%, #351A18A0 48%, #351A1840 100%),
+    url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=90');
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 20px 45px #A64B3420;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    padding: 48px;
+    max-width: 760px;
+    color: white;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #FFFFFF24;
+    border: 1px solid #FFFFFF40;
+    color: #FFE0B2;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(36px, 5vw, 65px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #FFAA42;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #FFF0E8;
+    max-width: 590px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 24px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #FF5548, #FF9A00);
+    color: white;
+    text-decoration: none;
+    font-weight: 900;
+    box-shadow: 0 8px 22px #FF6B3528;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px #FF6B3550;
+}
+
+.section {
+    padding: 0 6% 55px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    color: #4A2424;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: #8C6558;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.count-pill {
+    padding: 12px 19px;
+    border-radius: 30px;
+    background: #FFE2D1;
+    color: #C54A2E;
+    font-weight: 900;
+    font-size: 13px;
+}
+
+.status {
+    margin-bottom: 25px;
+    padding: 15px 20px;
+    border-radius: 18px;
+    background: #FFFFFFB8;
+    border: 1px solid #F5D5C8;
+    color: #82594B;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.status.error {
+    background: #FFF0EF;
+    border-color: #FFC6C1;
+    color: #B52B26;
+}
+
+.recommendation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.segment-card {
+    background: #FFFFFFD9;
+    border: 1px solid #F8DAD0;
+    border-radius: 27px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px #9C493015;
+    transition: 0.35s ease;
+    animation: appear 0.6s ease both;
+}
+
+.segment-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 22px 45px #9C493025;
+    border-color: #FFB8A2;
+}
+
+.card-image {
+    height: 205px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.segment-card:hover .card-image img {
+    transform: scale(1.08);
+}
+
+.segment-label {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    color: white;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 900;
+    box-shadow: 0 5px 15px #00000020;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card-content h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: #4C2826;
+    margin-bottom: 10px;
+}
+
+.card-description {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #8A6557;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.products-title {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    font-weight: 900;
+    color: #D45A36;
+    margin-bottom: 13px;
+}
+
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.product-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 14px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #FFF0E7, #FFF0F2);
+    color: #674238;
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 700;
+    border: 1px solid #FFE1D4;
+}
+
+.product-item .dot {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+}
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    color: #997568;
+    font-size: 12px;
+    font-weight: 700;
+    border-top: 1px solid #F4D9CF;
+}
+
+footer span {
+    color: var(--red);
+}
+
+.loading {
+    text-align: center;
+    padding: 45px 20px;
+    color: #A65A43;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.loader {
+    width: 42px;
+    height: 42px;
+    border: 5px solid #FFD8C9;
+    border-top-color: var(--red);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 18px;
+}
+
+.retry-button {
+    border: none;
+    margin-top: 15px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    color: white;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 650px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    .brand-name {
+        font-size: 30px;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav a {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        margin: 15px 4% 30px;
+        min-height: 380px;
+        border-radius: 24px;
+    }
+
+    .hero-content {
+        padding: 28px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .section {
+        padding: 0 4% 40px;
+    }
+
+    .recommendation-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="brand-name">
+            <span class="brand-flavor">Flavor</span><span class="brand-iq">IQ</span>
+        </div>
+        <div class="brand-tagline">INTELLIGENCE BEYOND TASTE</div>
+    </div>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/prediction.html">Flavor Discovery</a>
+        <a href="/history/">History</a>
+        <a href="/recommendations.html" class="active">Recommendations</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">PERSONALIZED FOOD INTELLIGENCE</div>
+        <h1>Discover Your<br><span>Perfect Flavor.</span></h1>
+        <p>
+            Explore intelligent food product recommendations created from
+            consumer flavor profiles. Discover products inspired by sweetness,
+            texture, spice, dietary preferences, and exciting new taste experiences.
+        </p>
+        <a href="#recommendations" class="hero-button">Explore Recommendations ↓</a>
+    </div>
+</section>
+
+<section class="section" id="recommendations">
+
+    <div class="section-heading">
+        <div>
+            <h2>Flavor-Based Recommendations</h2>
+            <p>Smart food suggestions powered by your consumer segmentation model.</p>
+        </div>
+        <div class="count-pill" id="segmentCount">Loading segments...</div>
+    </div>
+
+    <div id="status" class="status">Connecting to FlavorIQ recommendation engine...</div>
+
+    <div id="recommendationGrid" class="recommendation-grid">
+        <div class="loading">
+            <div class="loader"></div>
+            Loading your flavor recommendations...
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="brand-name" style="font-size:25px;">
+        <span class="brand-flavor">Flavor</span><span class="brand-iq">IQ</span>
+    </div>
+    <div class="brand-tagline" style="margin-bottom:12px;">INTELLIGENCE BEYOND TASTE</div>
+    Intelligent Consumer Segmentation · <span>New Product Development</span>
+</footer>
+
+<script>
+const API_URL = "http://127.0.0.1:8001";
+
+const segmentImages = [
+    "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",
+    "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85",
+    "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=85",
+    "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=900&q=85",
+    "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85"
+];
+
+const segmentDescriptions = [
+    "Balanced taste preferences with a mix of sweetness, savory notes, and exciting food experiences.",
+    "A preference for smooth textures and gentle, enjoyable flavor combinations.",
+    "A preference for crunchy textures, rich sensations, and satisfying food experiences.",
+    "Food choices inspired by plant-based preferences and mindful consumption.",
+    "A taste for organic choices, innovative flavors, and adventurous food discoveries."
+];
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function formatSegmentName(segment) {
+    const names = {
+        "0": "Balanced Flavor Lovers",
+        "1": "Smooth Texture Enthusiasts",
+        "2": "Crunchy Texture Explorers",
+        "3": "Plant-Based Consumers",
+        "4": "Innovative Flavor Seekers"
+    };
+
+    return names[String(segment)] || `Consumer Segment ${segment}`;
+}
+
+function formatProducts(value) {
+    if (Array.isArray(value)) {
+        return value;
+    }
+
+    if (typeof value === "string") {
+        return value
+            .split(/[,;\n]/)
+            .map(item => item.trim())
+            .filter(Boolean);
+    }
+
+    if (value && typeof value === "object") {
+        return Object.values(value);
+    }
+
+    return [];
+}
+
+function renderRecommendations(data) {
+    const grid = document.getElementById("recommendationGrid");
+    const status = document.getElementById("status");
+    const count = document.getElementById("segmentCount");
+
+    const recommendations = data.recommendations || [];
+
+    if (!Array.isArray(recommendations) || recommendations.length === 0) {
+        count.textContent = "0 Segments";
+        grid.innerHTML = `
+            <div class="status">
+                No recommendation records were returned by the API.
+            </div>
+        `;
+        status.textContent = "The API responded, but no recommendation data was found.";
+        return;
+    }
+
+    count.textContent = `${recommendations.length} Consumer Segments`;
+    status.textContent = data.message || "Recommendations loaded successfully from the FlavorIQ API.";
+
+    grid.innerHTML = recommendations.map((item, index) => {
+        const segment = item.Segment ?? item.segment ?? index;
+        const products = formatProducts(
+            item.Recommended_Food_Products ??
+            item.recommended_food_products ??
+            item.Recommendations ??
+            item.recommendations ??
+            item.Products ??
+            item.products
+        );
+
+        const productHTML = products.length
+            ? products.map(product => `
+                <div class="product-item">
+                    <span class="dot"></span>
+                    <span>${escapeHTML(product)}</span>
+                </div>
+            `).join("")
+            : `<div class="product-item">No product details available for this segment.</div>`;
+
+        const image = segmentImages[index % segmentImages.length];
+        const description = segmentDescriptions[index % segmentDescriptions.length];
+
+        return `
+            <article class="segment-card" style="animation-delay:${index * 0.08}s">
+                <div class="card-image">
+                    <img src="${image}" alt="Food recommendations for ${escapeHTML(formatSegmentName(segment))}" loading="lazy">
+                    <div class="segment-label">SEGMENT ${escapeHTML(segment)}</div>
+                </div>
+
+                <div class="card-content">
+                    <h3>${escapeHTML(formatSegmentName(segment))}</h3>
+                    <p class="card-description">${escapeHTML(description)}</p>
+
+                    <div class="products-title">RECOMMENDED FOOD PRODUCTS</div>
+                    <div class="product-list">
+                        ${productHTML}
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+async function loadRecommendations() {
+    const grid = document.getElementById("recommendationGrid");
+    const status = document.getElementById("status");
+    const count = document.getElementById("segmentCount");
+
+    status.className = "status";
+    status.textContent = "Connecting to the FlavorIQ recommendation engine...";
+    count.textContent = "Loading segments...";
+
+    grid.innerHTML = `
+        <div class="loading">
+            <div class="loader"></div>
+            Loading food recommendations...
+        </div>
+    `;
+
+    try {
+        const response = await fetch(`${API_URL}/recommendations`, {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error(`API returned HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        renderRecommendations(data);
+
+    } catch (error) {
+        console.error("FlavorIQ recommendations error:", error);
+
+        count.textContent = "Connection Error";
+        status.className = "status error";
+        status.textContent = "Unable to connect to the backend. Make sure your FastAPI server is running at http://127.0.0.1:8001.";
+
+        grid.innerHTML = `
+            <div class="status error">
+                <h3 style="margin-bottom:10px;">Recommendation Engine Unavailable</h3>
+                <p>${escapeHTML(error.message)}</p>
+                <button class="retry-button" onclick="loadRecommendations()">
+                    Try Again
+                </button>
+            </div>
+        `;
+    }
+}
+
+loadRecommendations();
+</script>
+
+</body>
+</html>

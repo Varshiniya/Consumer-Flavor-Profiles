@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flavor Discovery | FlavorIQ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    color: #492b25;
+    background: linear-gradient(135deg, #fff2e6, #ffe4eb, #fff0dc);
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.brand-corner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.brand-name {
+    font-family: "Outfit", sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.05;
+}
+
+.brand-flavor {
+    color: #E53935;
+}
+
+.brand-iq {
+    color: #FF8A00;
+}
+
+.brand-tagline {
+    color: #C85A43;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-top: 7px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav a,
+nav button {
+    padding: 12px 18px;
+    border-radius: 30px;
+    background: #fffaf5;
+    border: 1px solid #f2cabc;
+    color: #683c32;
+    font-family: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+nav a:hover,
+nav button:hover {
+    background: #e94738;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.hero {
+    width: 88%;
+    margin: 20px auto 40px;
+    min-height: 350px;
+    border-radius: 32px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(50,20,12,.85), rgba(50,20,12,.15)),
+        url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 20px 45px rgba(160,70,40,.2);
+}
+
+.hero-content {
+    padding: 45px;
+    max-width: 750px;
+    color: white;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: #ffb36d;
+    color: #612b1d;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.04;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #ffb9cb;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #fff0e8;
+}
+
+.container {
+    width: 88%;
+    margin: auto;
+}
+
+.heading {
+    margin: 35px 0 25px;
+}
+
+.heading small {
+    color: #e94738;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.heading h2 {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 900;
+    margin: 10px 0;
+}
+
+.heading p {
+    font-size: 17px;
+    color: #80675e;
+    line-height: 1.7;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.intro-card {
+    background: #fffaf5;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(130,60,40,.1);
+    transition: .3s;
+}
+
+.intro-card:hover {
+    transform: translateY(-7px);
+}
+
+.intro-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.intro-card div {
+    padding: 23px;
+}
+
+.intro-card h3 {
+    font-family: "Outfit", sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: #b33f30;
+    margin-bottom: 10px;
+}
+
+.intro-card p {
+    color: #80675e;
+    line-height: 1.7;
+}
+
+.form-panel {
+    padding: 35px;
+    border-radius: 32px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid white;
+    box-shadow: 0 18px 45px rgba(150,60,40,.12);
+    margin-bottom: 45px;
+}
+
+.form-title {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 900;
+    color: #a83c30;
+    margin-bottom: 12px;
+}
+
+.form-description {
+    color: #80665d;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.flavor-card {
+    border-radius: 25px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #fffaf5, #ffe9df);
+    border: 2px solid #f5d5c7;
+    box-shadow: 0 8px 20px rgba(150,65,40,.08);
+    transition: .35s;
+}
+
+.flavor-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff9567;
+    box-shadow: 0 18px 35px rgba(233,75,60,.18);
+}
+
+.food-photo {
+    width: 100%;
+    height: 270px;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #ffe4d6, #ffd9e8);
+}
+
+.food-photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .6s ease;
+}
+
+.flavor-card:hover .food-photo img {
+    transform: scale(1.08);
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-number {
+    display: inline-block;
+    background: linear-gradient(135deg, #e94738, #ff914d);
+    color: white;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 13px;
+}
+
+.flavor-card label {
+    display: block;
+    font-family: "Outfit", sans-serif;
+    font-size: 23px;
+    line-height: 1.35;
+    font-weight: 900;
+    color: #61382e;
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 15px;
+    color: #94766a;
+    line-height: 1.6;
+    margin-bottom: 17px;
+}
+
+.flavor-card input {
+    width: 100%;
+    border: 2px solid #f1cabb;
+    background: white;
+    padding: 15px;
+    border-radius: 14px;
+    font-size: 22px;
+    font-family: "Outfit", sans-serif;
+    font-weight: 800;
+    color: #a83c30;
+    outline: none;
+    transition: .3s;
+}
+
+.flavor-card input:focus {
+    border-color: #ff914d;
+    box-shadow: 0 0 0 5px rgba(255,145,77,.17);
+}
+
+.submit-area {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.submit-btn {
+    border: none;
+    border-radius: 60px;
+    padding: 22px 45px;
+    font-family: "Outfit", sans-serif;
+    font-size: 23px;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(120deg, #e93f35, #ff7046, #ff9b54);
+    background-size: 200% 200%;
+    box-shadow: 0 15px 35px rgba(233,63,53,.3);
+    cursor: pointer;
+    transition: .35s;
+    animation: gradientMove 4s ease infinite;
+}
+
+.submit-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 22px 45px rgba(233,63,53,.4);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#statusMessage {
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+.result-section {
+    display: none;
+    margin: 35px 0 55px;
+    padding: 38px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, #ffe0d2, #ffd9e8, #fff0d5);
+    border: 2px solid white;
+    box-shadow: 0 20px 50px rgba(155,70,45,.15);
+}
+
+.result-section h2 {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 900;
+    color: #a83c30;
+}
+
+.result-number {
+    font-family: "Outfit", sans-serif;
+    font-size: 75px;
+    font-weight: 900;
+    color: #ed493b;
+    margin: 20px 0;
+}
+
+.result-message {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #69453b;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #95786d;
+    font-weight: 700;
+}
+
+@media(max-width:1000px) {
+    .input-grid,
+    .intro-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:650px) {
+    header {
+        align-items: flex-start;
+    }
+
+    .brand-name {
+        font-size: 34px;
+    }
+
+    .brand-tagline {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .input-grid,
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero,
+    .container {
+        width: 92%;
+    }
+
+    .hero-content {
+        padding: 25px;
+    }
+
+    .form-panel {
+        padding: 20px;
+    }
+
+    .food-photo {
+        height: 250px;
+    }
+
+    .submit-btn {
+        font-size: 19px;
+        padding: 18px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="brand-corner">
+    <div class="brand-name"><span class="brand-flavor">Flavor</span><span class="brand-iq">IQ</span></div>
+    <div class="brand-tagline">INTELLIGENCE BEYOND TASTE</div>
+</div>
+
+<nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/history/">History</a>
+    <a href="/profile-page">My Profile</a>
+    <button onclick="logout()">Logout</button>
+</nav>
+
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-tag">CONSUMER FLAVOR INTELLIGENCE</div>
+        <h1>Discover Your <span>Flavor DNA.</span></h1>
+        <p>
+            Explore your personal taste preferences, discover unique flavor patterns,
+            and unlock intelligent food product recommendations powered by machine learning.
+        </p>
+    </div>
+</section>
+
+<main class="container">
+
+<section class="heading">
+    <small>YOUR TASTE EXPERIENCE</small>
+    <h2>Explore the World of Flavor</h2>
+    <p>Every taste tells a story. Discover the preferences that define you.</p>
+</section>
+
+<section class="intro-grid">
+
+    <article class="intro-card">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=85" alt="Flavor preferences">
+        <div>
+            <h3>Flavor Preferences</h3>
+            <p>Discover sweetness, saltiness, spiciness, and savory taste preferences.</p>
+        </div>
+    </article>
+
+    <article class="intro-card">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85" alt="Texture and pairings">
+        <div>
+            <h3>Texture & Pairings</h3>
+            <p>Explore crunchy and smooth textures with beverage preferences.</p>
+        </div>
+    </article>
+
+    <article class="intro-card">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85" alt="New flavor experiences">
+        <div>
+            <h3>New Flavor Experiences</h3>
+            <p>Discover your interest in innovative flavors and exciting food experiences.</p>
+        </div>
+    </article>
+
+</section>
+
+<section class="form-panel">
+
+    <h2 class="form-title">Let's Discover Your Flavor Profile</h2>
+
+    <p class="form-description">
+        Every input has its own food-related photograph. Enter your 19 engineered
+        feature values to identify your consumer segment using the final GMM K=5 model.
+    </p>
+
+    <form id="predictionForm">
+
+        <div class="input-grid" id="inputGrid"></div>
+
+        <div class="submit-area">
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Discover My Flavor Profile
+            </button>
+
+            <p id="statusMessage"></p>
+        </div>
+
+    </form>
+
+</section>
+
+<section class="result-section" id="resultSection">
+
+    <h2>Your Flavor Profile Results</h2>
+
+    <p class="result-message">YOUR IDENTIFIED CONSUMER SEGMENT</p>
+
+    <div class="result-number" id="segmentNumber">--</div>
+
+    <p class="result-message" id="resultMessage"></p>
+
+</section>
+
+</main>
+
+<footer>
+    FlavorIQ | Consumer Flavor Profiles | Intelligent Consumer Segmentation
+</footer>
+
+<script>
+const API_BASE = "http://127.0.0.1:8001";
+
+const fields = [
+{name:"Sweetness_Mean",label:"Sweetness Mean",description:"Sweet foods and desserts",image:"photo-1578985545062-69928b1d9587",value:5,max:10},
+{name:"Sweetness_Variation",label:"Sweetness Variation",description:"Sweet fruit and dessert variety",image:"photo-1490474418585-ba9bad8fd0ea",value:2,max:10},
+{name:"Saltiness_Mean",label:"Saltiness Mean",description:"Savory salted food preferences",image:"photo-1509440159596-0249088772ff",value:5,max:10},
+
+{
+name:"Saltiness_Variation",
+label:"Saltiness Variation",
+description:"Close-up of real coarse sea salt crystals and granular salt texture",
+image:"https://images.ctfassets.net/uh13ugpbdts6/4hmUBephQebet4RdQQ1EsN/c37b19b105c471587da9a6769e763c70/Articles__98_.png?w=1200",
+value:2,
+max:10
+},
+
+{
+name:"Spiciness_Mean",
+label:"Spiciness Mean",
+description:"Fresh red hot chili peppers representing spicy flavor intensity",
+image:"https://images.unsplash.com/photo-1741210492418-f41ea48bba71?auto=format&fit=crop&w=1200&q=90",
+value:5,
+max:10
+},
+
+{name:"Spiciness_Variation",label:"Spiciness Variation",description:"Different spicy flavor levels",image:"photo-1601050690597-df0568f70950",value:2,max:10},
+{name:"Umami_Mean",label:"Umami Mean",description:"Savory soup and rich food flavors",image:"photo-1547592180-85f173990554",value:5,max:10},
+{name:"Umami_Variation",label:"Umami Variation",description:"Variety of savory dishes",image:"photo-1540189549336-e6e99c3679fe",value:2,max:10},
+{name:"Organic_Purchase_Ratio",label:"Organic Purchase Ratio",description:"Fresh organic vegetables",image:"photo-1540420773420-3366772f4999",value:0.5,max:1},
+{name:"Vegan_Propensity_Score",label:"Vegan Propensity Score",description:"Plant-based food preferences",image:"photo-1512621776951-a57141f2eefd",value:0.5,max:1},
+{name:"Calorie_Consciousness_Index",label:"Calorie Consciousness Index",description:"Balanced and calorie-conscious meals",image:"photo-1490645935967-10de6ba17061",value:0.5,max:1},
+{name:"Gluten_Free_Preference",label:"Gluten-Free Preference",description:"Gluten-free bread and food",image:"photo-1509440159596-0249088772ff",value:0.5,max:1},
+{name:"Texture_Crunchy_Affinity",label:"Crunchy Texture Affinity",description:"Crispy and crunchy food textures",image:"photo-1565299624946-b28f40a0ae38",value:0.5,max:1},
+{name:"Texture_Smooth_Affinity",label:"Smooth Texture Affinity",description:"Dark chocolate bars and smooth chocolate textures",image:"photo-1511381939415-e44015466834",value:0.5,max:1},
+{name:"Beverage_Pairing_Pref_1",label:"Beverage Pairing Preference 1",description:"Refreshing beverage pairings",image:"photo-1544145945-f90425340c7e",value:0.5,max:1},
+{name:"Beverage_Pairing_Pref_2",label:"Beverage Pairing Preference 2",description:"Coffee and beverage combinations",image:"photo-1495474472287-4d71bcdd2085",value:0.5,max:1},
+{name:"Beverage_Pairing_Pref_3",label:"Beverage Pairing Preference 3",description:"Freshly brewed tea and tea pairings",image:"photo-1544787219-7f47ccb76574",value:0.5,max:1},
+{name:"Beverage_Pairing_Pref_4",label:"Beverage Pairing Preference 4",description:"Fresh tropical fruit juice, berries and citrus",image:"photo-1505252585461-04db1eb84625",value:0.5,max:1},
+{name:"Novel_Flavor_Adoption_Rate",label:"Novel Flavor Adoption Rate",description:"Innovative and new food experiences",image:"photo-1512621776951-a57141f2eefd",value:0.5,max:1}
+];
+
+const grid = document.getElementById("inputGrid");
+
+fields.forEach((field,index) => {
+
+    const card = document.createElement("article");
+    card.className = "flavor-card";
+
+    const photoUrl = field.image.startsWith("http")
+        ? field.image
+        : `https://images.unsplash.com/${field.image}?auto=format&fit=crop&w=1200&h=800&q=90`;
+
+    card.innerHTML = `
+        <div class="food-photo">
+            <img
+                src="${photoUrl}"
+                alt="${field.label} related food photograph"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="card-content">
+
+            <span class="card-number">
+                FLAVOR INPUT ${String(index+1).padStart(2,"0")}
+            </span>
+
+            <label for="${field.name}">${field.label}</label>
+
+            <p class="description">${field.description}</p>
+
+            <input
+                type="number"
+                id="${field.name}"
+                name="${field.name}"
+                min="0"
+                max="${field.max}"
+                step="any"
+                value="${field.value}"
+                required
+            >
+
+        </div>
+    `;
+
+    grid.appendChild(card);
+});
+
+function getToken() {
+    return sessionStorage.getItem("access_token");
+}
+
+async function logout() {
+
+    const token = getToken();
+
+    try {
+        if (token) {
+            await fetch(`${API_BASE}/auth/logout`, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+        }
+    } catch(error) {
+        console.error(error);
+    }
+
+    sessionStorage.removeItem("access_token");
+    window.location.href = "/login-page";
+}
+
+document.getElementById("predictionForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const token = getToken();
+
+    if (!token) {
+        window.location.href = "/login-page";
+        return;
+    }
+
+    const formData = new FormData(event.target);
+    const payload = {};
+
+    formData.forEach((value,key) => {
+        payload[key] = Number(value);
+    });
+
+    const button = document.getElementById("submitBtn");
+    const status = document.getElementById("statusMessage");
+
+    button.disabled = true;
+    button.textContent = "Analyzing Your Flavor DNA...";
+
+    status.textContent = "Analyzing your flavor preferences...";
+    status.style.color = "#a83c30";
+
+    try {
+
+        const response = await fetch(`${API_BASE}/predict`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Prediction failed.");
+        }
+
+        const segment =
+            data.predicted_segment ??
+            data.segment ??
+            data.cluster ??
+            data.prediction;
+
+        document.getElementById("segmentNumber").textContent =
+            segment !== undefined ? `Segment ${segment}` : "Success";
+
+        document.getElementById("resultMessage").textContent =
+            data.message ||
+            data.recommendation ||
+            data.description ||
+            "Your consumer flavor segment has been successfully identified using the final GMM K=5 model.";
+
+        const result = document.getElementById("resultSection");
+
+        result.style.display = "block";
+
+        result.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        status.textContent = "Flavor profile successfully identified!";
+        status.style.color = "#24834b";
+
+    } catch(error) {
+
+        status.textContent = error.message;
+        status.style.color = "#e94738";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Discover My Flavor Profile";
+
+    }
+});
+</script>
+
+</body>
+</html>

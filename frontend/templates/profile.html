@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Settings | FlavorIQ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #E53935;
+    --orange: #FF8A00;
+    --dark: #422626;
+    --text: #76564D;
+    --cream: #FFF8F1;
+    --pink: #FFE6E9;
+    --peach: #FFE8D5;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #FFE2E8, transparent 35%),
+        radial-gradient(circle at 90% 15%, #FFE5C9, transparent 35%),
+        linear-gradient(135deg, #FFF9F2, #FFF0F2, #FFF3E6);
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.brand-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+.brand-flavor { color: var(--red); }
+.brand-iq { color: var(--orange); }
+
+.brand-tagline {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 900;
+    color: #8C5D4C;
+    margin-top: 6px;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #765148;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 11px 17px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: white;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    box-shadow: 0 6px 18px #E5393530;
+    transform: translateY(-2px);
+}
+
+.hero {
+    margin: 25px 6% 35px;
+    padding: 42px;
+    border-radius: 30px;
+    background:
+        linear-gradient(90deg, #3C1B18E8, #3C1B1880),
+        url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1600&q=85');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    box-shadow: 0 18px 40px #9B493020;
+}
+
+.hero-label {
+    display: inline-block;
+    background: #FFFFFF25;
+    border: 1px solid #FFFFFF45;
+    padding: 9px 15px;
+    border-radius: 30px;
+    color: #FFD7A8;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 14px;
+}
+
+.hero h1 span {
+    color: #FFAA3D;
+}
+
+.hero p {
+    max-width: 650px;
+    color: #FFF0E5;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.main {
+    padding: 0 6% 55px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.heading p {
+    color: #8C6658;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.panel {
+    background: #FFFFFFD9;
+    border: 1px solid #F6D7CD;
+    border-radius: 27px;
+    padding: 30px;
+    box-shadow: 0 12px 30px #9C493012;
+    transition: .3s;
+}
+
+.panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px #9C493020;
+}
+
+.panel h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 900;
+    margin-bottom: 7px;
+}
+
+.panel-subtitle {
+    font-size: 13px;
+    color: #987466;
+    font-weight: 600;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    color: #765047;
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 9px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px 17px;
+    border-radius: 15px;
+    border: 1.5px solid #F1D4C8;
+    background: #FFF9F5;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #4B302A;
+    outline: none;
+    transition: .3s;
+}
+
+input:focus, select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 4px #FF8A0018;
+    background: white;
+}
+
+.button {
+    border: none;
+    cursor: pointer;
+    padding: 14px 22px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 0 7px 18px #E5393525;
+    transition: .3s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px #E5393540;
+}
+
+.button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    padding: 13px 16px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.message.success {
+    display: block;
+    color: #247442;
+    background: #E9F8ED;
+    border: 1px solid #C2E9CC;
+}
+
+.message.error {
+    display: block;
+    color: #B52B26;
+    background: #FFF0EF;
+    border: 1px solid #FFC6C1;
+}
+
+.theme-panel {
+    grid-column: 1 / -1;
+}
+
+.theme-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.theme-option {
+    border: 2px solid #F3D9CE;
+    background: #FFF8F2;
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    text-align: left;
+    transition: .3s;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.theme-option:hover {
+    transform: translateY(-3px);
+    border-color: var(--orange);
+}
+
+.theme-option.selected {
+    border-color: var(--red);
+    background: linear-gradient(135deg, #FFE7E9, #FFF0DC);
+    box-shadow: 0 6px 20px #E5393518;
+}
+
+.theme-option strong {
+    display: block;
+    font-size: 15px;
+    color: #57332C;
+    margin-bottom: 6px;
+}
+
+.theme-option small {
+    color: #947064;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.theme-icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    border-top: 1px solid #F3D8CD;
+    color: #987466;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+footer span {
+    color: var(--red);
+}
+
+@media(max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .theme-panel {
+        grid-column: auto;
+    }
+}
+
+@media(max-width: 600px) {
+    header { padding: 20px 5%; }
+    .brand-name { font-size: 30px; }
+    nav { width: 100%; }
+    nav a { font-size: 12px; padding: 9px 12px; }
+    .hero { margin: 15px 4% 25px; padding: 28px; }
+    .main { padding: 0 4% 40px; }
+    .panel { padding: 22px; }
+    .theme-options { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="brand-name">
+            <span class="brand-flavor">Flavor</span><span class="brand-iq">IQ</span>
+        </div>
+        <div class="brand-tagline">INTELLIGENCE BEYOND TASTE</div>
+    </div>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/predict-page">Flavor Discovery</a>
+        <a href="/recommendations-page">Recommendations</a>
+        <a href="/profile-page" class="active">Profile Settings</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-label">YOUR ACCOUNT · YOUR PREFERENCES</div>
+    <h1>Make It <span>Your Flavor.</span></h1>
+    <p>
+        Manage your FlavorIQ account, update your personal information,
+        secure your password, and personalize your application experience.
+    </p>
+</section>
+
+<main class="main">
+    <div class="heading">
+        <h2>Profile Settings</h2>
+        <p>Your account details and preferences, all in one place.</p>
+    </div>
+
+    <div class="layout">
+
+        <section class="panel">
+            <h3>Personal Information</h3>
+            <p class="panel-subtitle">Keep your account information up to date.</p>
+
+            <div id="profileMessage" class="message"></div>
+
+            <form id="profileForm">
+                <div class="field">
+                    <label for="full_name">Full Name</label>
+                    <input id="full_name" name="full_name" type="text"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input id="email" name="email" type="email"
+                           placeholder="Enter your email address" required>
+                </div>
+
+                <button class="button" type="submit" id="profileButton">
+                    Save Profile Changes
+                </button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h3>Security & Password</h3>
+            <p class="panel-subtitle">Protect your account with a secure password.</p>
+
+            <div id="passwordMessage" class="message"></div>
+
+            <form id="passwordForm">
+                <div class="field">
+                    <label for="current_password">Current Password</label>
+                    <input id="current_password" name="current_password"
+                           type="password" placeholder="Enter current password" required>
+                </div>
+
+                <div class="field">
+                    <label for="new_password">New Password</label>
+                    <input id="new_password" name="new_password"
+                           type="password" placeholder="Enter new password" minlength="8" required>
+                </div>
+
+                <div class="field">
+                    <label for="confirm_password">Confirm New Password</label>
+                    <input id="confirm_password" name="confirm_password"
+                           type="password" placeholder="Confirm new password" minlength="8" required>
+                </div>
+
+                <button class="button" type="submit" id="passwordButton">
+                    Update Password
+                </button>
+            </form>
+        </section>
+
+        <section class="panel theme-panel">
+            <h3>Appearance & Theme</h3>
+            <p class="panel-subtitle">Choose your preferred application appearance.</p>
+
+            <div id="themeMessage" class="message"></div>
+
+            <div class="theme-options">
+                <button type="button" class="theme-option selected" data-theme="light">
+                    <span class="theme-icon">☀️</span>
+                    <strong>Light Theme</strong>
+                    <small>Warm, bright, and comfortable.</small>
+                </button>
+
+                <button type="button" class="theme-option" data-theme="dark">
+                    <span class="theme-icon">🌙</span>
+                    <strong>Dark Theme</strong>
+                    <small>A darker appearance for your workspace.</small>
+                </button>
+            </div>
+
+            <button class="button" id="saveThemeButton" type="button">
+                Save Theme Preference
+            </button>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <div class="brand-name" style="font-size:25px;">
+        <span class="brand-flavor">Flavor</span><span class="brand-iq">IQ</span>
+    </div>
+    <div class="brand-tagline" style="margin-bottom:12px;">INTELLIGENCE BEYOND TASTE</div>
+    Intelligent Consumer Segmentation · <span>New Product Development</span>
+</footer>
+
+<script>
+const API_URL = "http://127.0.0.1:8001";
+const token = sessionStorage.getItem("access_token");
+
+if (!token) {
+    window.location.href = "/login";
+}
+
+let selectedTheme = "light";
+
+function authHeaders() {
+    return {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+    };
+}
+
+function showMessage(elementId, message, type) {
+    const element = document.getElementById(elementId);
+    element.textContent = message;
+    element.className = `message ${type}`;
+}
+
+async function loadProfile() {
+    try {
+        const response = await fetch(`${API_URL}/profile/me`, {
+            method: "GET",
+            headers: authHeaders()
+        });
+
+        if (!response.ok) {
+            throw new Error(`Profile request failed: HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        document.getElementById("full_name").value =
+            data.full_name || data.name || "";
+
+        document.getElementById("email").value =
+            data.email || "";
+
+        if (data.theme) {
+            selectedTheme = data.theme.toLowerCase();
+            selectTheme(selectedTheme);
+        }
+
+    } catch (error) {
+        showMessage(
+            "profileMessage",
+            error.message + ". Please check your login and profile API.",
+            "error"
+        );
+    }
+}
+
+document.getElementById("profileForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("profileButton");
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    const payload = {
+        full_name: document.getElementById("full_name").value.trim(),
+        email: document.getElementById("email").value.trim()
+    };
+
+    try {
+        const response = await fetch(`${API_URL}/profile/me`, {
+            method: "PUT",
+            headers: authHeaders(),
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || `HTTP ${response.status}`);
+        }
+
+        showMessage(
+            "profileMessage",
+            data.message || "Profile updated successfully!",
+            "success"
+        );
+
+    } catch (error) {
+        showMessage("profileMessage", error.message, "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Save Profile Changes";
+    }
+});
+
+document.getElementById("passwordForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const currentPassword = document.getElementById("current_password").value;
+    const newPassword = document.getElementById("new_password").value;
+    const confirmPassword = document.getElementById("confirm_password").value;
+
+    if (newPassword !== confirmPassword) {
+        showMessage("passwordMessage", "New passwords do not match.", "error");
+        return;
+    }
+
+    const button = document.getElementById("passwordButton");
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    try {
+        const response = await fetch(`${API_URL}/profile/password`, {
+            method: "PUT",
+            headers: authHeaders(),
+            body: JSON.stringify({
+                current_password: currentPassword,
+                new_password: newPassword
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || `HTTP ${response.status}`);
+        }
+
+        showMessage(
+            "passwordMessage",
+            data.message || "Password changed successfully!",
+            "success"
+        );
+
+        document.getElementById("passwordForm").reset();
+
+    } catch (error) {
+        showMessage("passwordMessage", error.message, "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Update Password";
+    }
+});
+
+function selectTheme(theme) {
+    selectedTheme = theme;
+
+    document.querySelectorAll(".theme-option").forEach(button => {
+        button.classList.toggle("selected", button.dataset.theme === theme);
+    });
+}
+
+document.querySelectorAll(".theme-option").forEach(button => {
+    button.addEventListener("click", () => {
+        selectTheme(button.dataset.theme);
+    });
+});
+
+document.getElementById("saveThemeButton").addEventListener("click", async function() {
+    const button = this;
+    button.disabled = true;
+    button.textContent = "Saving Theme...";
+
+    try {
+        const response = await fetch(`${API_URL}/profile/theme`, {
+            method: "PUT",
+            headers: authHeaders(),
+            body: JSON.stringify({ theme: selectedTheme })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || `HTTP ${response.status}`);
+        }
+
+        showMessage(
+            "themeMessage",
+            data.message || `Your ${selectedTheme} theme preference has been saved.`,
+            "success"
+        );
+
+        sessionStorage.setItem("flavoriq_theme", selectedTheme);
+
+    } catch (error) {
+        showMessage("themeMessage", error.message, "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Save Theme Preference";
+    }
+});
+
+loadProfile();
+</script>
+
+</body>
+</html>

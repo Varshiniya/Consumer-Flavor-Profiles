@@ -4,11 +4,14 @@
 # ==========================================
 
 from pathlib import Path
-
+import json
 import joblib
 import pandas as pd
 
-from fastapi import FastAPI, HTTPException, Depends
+from fastapi import FastAPI, HTTPException, Depends, Request
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
 from sqlalchemy.orm import Session
 
 from database import Base, engine, get_db
@@ -20,6 +23,13 @@ from routers.profile import router as profile_router
 from routers.history import router as history_router
 from routers.users import router as users_router
 from routers.admin import router as admin_router
+
+
+# ==========================================
+# PROJECT BASE DIRECTORY
+# ==========================================
+
+BASE_DIR = Path(__file__).resolve().parent
 
 
 # ==========================================
@@ -120,6 +130,26 @@ that can guide new product development and food product innovation.
 
 
 # ==========================================
+# FRONTEND CONFIGURATION
+# ==========================================
+
+# Serve CSS, JavaScript, and images
+app.mount(
+    "/static",
+    StaticFiles(
+        directory=BASE_DIR / "frontend" / "static"
+    ),
+    name="static",
+)
+
+# HTML templates
+templates = Jinja2Templates(
+    directory=str(BASE_DIR / "frontend" / "templates")
+)
+
+
+
+# ==========================================
 # ROUTER REGISTRATION
 # ==========================================
 
@@ -143,8 +173,6 @@ app.include_router(admin_router)
 # MODEL AND DATASET PATHS
 # ==========================================
 
-BASE_DIR = Path(__file__).resolve().parent
-
 MODEL_PATH = BASE_DIR / "models" / "final_gmm_k5_model.pkl"
 
 SCALER_PATH = BASE_DIR / "models" / "final_gmm_k5_scaler.pkl"
@@ -156,6 +184,51 @@ RECOMMENDATIONS_PATH = (
     / "outputs"
     / "gmm_final_k5_food_product_recommendations.csv"
 )
+# ==========================================
+# FOOD PRODUCT RECOMMENDATIONS API
+# ==========================================
+
+@app.get(
+    "/recommendations",
+    tags=["General"],
+    summary="Get Food Product Recommendations",
+    description="Returns food product recommendations from the final GMM K=5 recommendation dataset.",
+)
+def get_recommendations():
+
+    if not RECOMMENDATIONS_PATH.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Food recommendations CSV file not found.",
+        )
+
+    try:
+        recommendations_df = pd.read_csv(RECOMMENDATIONS_PATH)
+
+        if recommendations_df.empty:
+            return {
+                "message": "No food recommendations available.",
+                "total_recommendations": 0,
+                "recommendations": [],
+            }
+
+        recommendations_json = recommendations_df.to_json(
+            orient="records"
+        )
+
+        recommendations = json.loads(recommendations_json)
+
+        return {
+            "message": "Food product recommendations based on Final GMM K=5",
+            "total_recommendations": len(recommendations),
+            "recommendations": recommendations,
+        }
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Unable to load food recommendations: {str(error)}",
+        )
 
 
 # ==========================================
@@ -207,30 +280,122 @@ FEATURE_NAMES = [
 
 
 # ==========================================
-# ROOT ENDPOINT
+# ROOT ENDPOINT - FRONTEND LANDING PAGE
 # ==========================================
 
 @app.get(
     "/",
     tags=["General"],
     summary="Project Overview",
-    description="Provides basic information about the Consumer Flavor Profiles project.",
+    description="Displays the Consumer Flavor Profiles landing page.",
 )
-def home():
-    return {
-        "message": "Welcome to Consumer Flavor Profiles API",
-        "project_title": (
-            "Segmenting Consumer Flavor Profiles "
-            "to Guide New Product Development"
-        ),
-        "version": app.version,
-        "model": "Gaussian Mixture Model",
-        "number_of_segments": 5,
-        "model_type": "spherical",
-        "documentation": "/docs",
-    }
+def home(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={"request": request},
+    )
 
+@app.get(
+    "/login",
+    tags=["General"],
+    summary="Login Page",
+    description="Displays the FlavorIQ user login page.",
+)
+def login_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="login.html",
+        context={"request": request},
+    )
 
+@app.get(
+    "/register",
+    tags=["General"],
+    summary="Registration Page",
+    description="Displays the FlavorIQ account registration page.",
+)
+def register_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="register.html",
+        context={"request": request},
+    )
+
+@app.get(
+    "/dashboard",
+    tags=["General"],
+    summary="User Dashboard Page",
+    description="Displays the FlavorIQ user dashboard.",
+)
+def dashboard_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="dashboard.html",
+        context={"request": request},
+    )
+
+@app.get(
+    "/predict-page",
+    tags=["General"],
+    summary="Flavor Prediction Page",
+    description="Displays the FlavorIQ consumer flavor prediction interface.",
+)
+def predict_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="predict.html",
+        context={"request": request},
+    )
+
+@app.get(
+    "/recommendations-page",
+    tags=["General"],
+    summary="Food Recommendations Page",
+    description="Displays the FlavorIQ personalized food recommendations interface.",
+)
+def recommendations_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="recommendations.html",
+        context={"request": request},
+    )
+
+@app.get(
+    "/recommendations-page",
+    tags=["General"],
+    summary="Food Recommendations Page",
+    description="Displays the FlavorIQ personalized food recommendations interface.",
+)
+def recommendations_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="recommendations.html",
+        context={"request": request},
+    )
+@app.get(
+    "/recommendations-page",
+    tags=["General"],
+    summary="Food Recommendations Page",
+    description="Displays the FlavorIQ personalized food recommendations interface.",
+)
+def recommendations_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="recommendations.html",
+        context={"request": request},
+    )
+@app.get(
+    "/profile-page",
+    tags=["General"],
+    summary="Profile Settings Page",
+)
+def profile_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="profile.html",
+        context={"request": request},
+    )
 # ==========================================
 # HEALTH CHECK
 # ==========================================
@@ -385,52 +550,7 @@ def predict_segment(
         }
 
     except Exception as error:
-        db.rollback()
-
-        raise HTTPException(
-            status_code=500,
-            detail=f"Prediction error: {str(error)}",
-        )
-
-
-# ==========================================
-# FOOD PRODUCT RECOMMENDATIONS
-# ==========================================
-
-@app.get(
-    "/recommendations",
-    tags=["ML Prediction"],
-    summary="Get Food Product Recommendations",
-    description=(
-        "Returns food product development recommendations "
-        "for the identified consumer segments."
-    ),
-)
-def get_recommendations():
-
-    if not RECOMMENDATIONS_PATH.exists():
-        raise HTTPException(
-            status_code=404,
-            detail="Recommendations file not found",
-        )
-
-    try:
-        recommendations_df = pd.read_csv(
-            RECOMMENDATIONS_PATH
-        )
-
-        recommendations = recommendations_df.to_dict(
-            orient="records"
-        )
-
-        return {
-            "message": "Food product recommendations retrieved successfully",
-            "total_segments": 5,
-            "recommendations": recommendations,
-        }
-
-    except Exception as error:
-        raise HTTPException(
+       raise HTTPException(
             status_code=500,
             detail=f"Recommendations error: {str(error)}",
         )
